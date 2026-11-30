@@ -1,0 +1,4 @@
+User-Agent: *
+Disallow: /
+
+Sitemap: https://devalexandredias.github.io/gabrielly-joias/sitemap.xml
