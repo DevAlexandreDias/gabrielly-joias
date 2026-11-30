@@ -1,0 +1,435 @@
+@import "tailwindcss";
+@import "@fontsource/cormorant-garamond/latin-300.css";
+@import "@fontsource/cormorant-garamond/latin-400.css";
+@import "@fontsource/cormorant-garamond/latin-500.css";
+@import "@fontsource/cormorant-garamond/latin-300-italic.css";
+@import "@fontsource/cormorant-garamond/latin-400-italic.css";
+@import "@fontsource-variable/manrope/wght.css";
+
+/* ============================================================
+   GABRIELLY JOIAS PREMIUM — "THE ART OF BRILLIANCE"
+   Paleta conceitual KODEX. Contrastes conferidos (WCAG AA):
+   ônix/marfim 17:1 · tinta-suave/marfim 6.4:1 · bronze/marfim 4.6:1
+   · bronze-escuro/linho 5:1 · marfim/ônix 17:1 · champagne/ônix 8.1:1
+   · névoa/ônix 7.5:1
+   ============================================================ */
+@theme {
+  --color-onix: #11100f;
+  --color-grafite: #1b1916;
+  --color-carvao: #242120;
+  --color-marfim: #f6f2eb;
+  --color-linho: #ece6dc;
+  --color-porcelana: #ffffff;
+  --color-seda: #d9d5cf;
+  --color-champagne: #c5a477;
+  --color-bronze: #7d5d3f;
+  --color-bronze-escuro: #7a5a3d;
+  --color-tinta: #11100f;
+  --color-tinta-suave: #5f574e;
+  --color-nevoa: #a8a29a;
+  --color-erro: #a23a2c;
+  --color-sucesso: #4c6b47;
+
+  --font-display: "Cormorant Garamond", "Cormorant", "Times New Roman", serif;
+  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --text-gigante: clamp(3.4rem, 1rem + 8.4vw, 10.5rem);
+  --text-gigante--line-height: 0.9;
+  --text-titulo: clamp(2.5rem, 1.4rem + 4.2vw, 5.6rem);
+  --text-titulo--line-height: 0.98;
+  --text-subtitulo: clamp(1.9rem, 1.4rem + 2vw, 3.3rem);
+  --text-subtitulo--line-height: 1.05;
+  --text-chamada: clamp(1.45rem, 1.2rem + 0.9vw, 2rem);
+  --text-chamada--line-height: 1.15;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
+  --text-lead--line-height: 1.65;
+
+  --spacing-secao: clamp(4.5rem, 3rem + 7vw, 9.5rem);
+  --spacing-margem: clamp(1.25rem, 0.5rem + 4vw, 5rem);
+  --ease-joia: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: var(--color-marfim);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-champagne);
+    color: var(--color-onix);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-bronze);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+  .escuro :focus-visible {
+    outline-color: var(--color-champagne);
+  }
+  button {
+    cursor: pointer;
+  }
+  img {
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  .container-gj {
+    width: 100%;
+    max-width: 1480px;
+    margin-inline: auto;
+    padding-inline: var(--spacing-margem);
+  }
+  .secao {
+    padding-block: var(--spacing-secao);
+  }
+
+  /* rótulo editorial: letras espaçadas, fio fino dourado */
+  .rotulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--color-bronze);
+  }
+  .rotulo::before {
+    content: "";
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.8;
+  }
+  .escuro .rotulo {
+    color: var(--color-champagne);
+  }
+  .italico {
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  /* ---------- botões ---------- */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    min-height: 3.25rem;
+    padding: 0.85rem 1.7rem;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      background-color 0.45s var(--ease-joia),
+      color 0.45s var(--ease-joia),
+      border-color 0.45s var(--ease-joia),
+      transform 0.45s var(--ease-joia);
+  }
+  .btn::after {
+    /* reflexo que atravessa o botão */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+    transform: translateX(-130%);
+    transition: transform 1s var(--ease-joia);
+  }
+  .btn:hover::after,
+  .btn:focus-visible::after {
+    transform: translateX(130%);
+  }
+  .btn:active {
+    transform: scale(0.985);
+  }
+  .btn .seta {
+    transition: transform 0.5s var(--ease-joia);
+  }
+  .btn:hover .seta {
+    transform: translateX(4px);
+  }
+  .btn-escuro {
+    background: var(--color-onix);
+    color: var(--color-marfim);
+  }
+  .btn-escuro:hover {
+    background: var(--color-carvao);
+  }
+  .btn-claro {
+    background: var(--color-marfim);
+    color: var(--color-onix);
+  }
+  .btn-claro::after {
+    background: linear-gradient(110deg, transparent 35%, rgb(197 164 119 / 0.55) 50%, transparent 65%);
+  }
+  .btn-contorno {
+    border: 1px solid rgb(17 16 15 / 0.35);
+    color: var(--color-tinta);
+  }
+  .btn-contorno:hover {
+    border-color: var(--color-onix);
+    background: rgb(17 16 15 / 0.04);
+  }
+  .btn-contorno-claro {
+    border: 1px solid rgb(197 164 119 / 0.6);
+    color: var(--color-marfim);
+  }
+  .btn-contorno-claro:hover {
+    border-color: var(--color-champagne);
+    background: rgb(197 164 119 / 0.1);
+  }
+
+  .link-fio {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 0.6s var(--ease-joia);
+  }
+  .link-fio:hover,
+  .link-fio:focus-visible,
+  .link-fio[aria-current="page"] {
+    background-size: 100% 1px;
+    background-position: 0 100%;
+  }
+  .link-fio-fixo {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 0.6s var(--ease-joia);
+  }
+  .link-fio-fixo:hover {
+    background-size: 30% 1px;
+  }
+
+  /* ---------- fotografia ---------- */
+  .foto {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-linho);
+  }
+  .escuro .foto {
+    background: var(--color-carvao);
+  }
+  .foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .foto::after {
+    /* reflexo luminoso discreto no hover */
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 40%, rgb(255 244 225 / 0.16) 50%, transparent 60%);
+    background-size: 260% 100%;
+    background-position: 120% 0;
+    transition: background-position 1.6s var(--ease-joia);
+  }
+  .foto:hover::after,
+  .group:hover .foto::after {
+    background-position: -20% 0;
+  }
+  .selo-demo {
+    position: absolute;
+    left: 0.6rem;
+    top: 0.6rem;
+    z-index: 2;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-marfim);
+    background: rgb(17 16 15 / 0.62);
+    backdrop-filter: blur(6px);
+  }
+
+  .campo {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.85rem 1rem;
+    font-size: 1rem;
+    color: var(--color-tinta);
+    background: var(--color-porcelana);
+    border: 1px solid rgb(17 16 15 / 0.2);
+    border-radius: 2px;
+    transition: border-color 0.3s var(--ease-joia), box-shadow 0.3s var(--ease-joia);
+  }
+  .campo:hover {
+    border-color: rgb(17 16 15 / 0.45);
+  }
+  .campo:focus {
+    outline: none;
+    border-color: var(--color-bronze);
+    box-shadow: 0 0 0 3px rgb(197 164 119 / 0.35);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0.45rem 1rem;
+    border: 1px solid rgb(17 16 15 / 0.2);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-tinta);
+    background: transparent;
+    transition: all 0.35s var(--ease-joia);
+  }
+  .chip:hover {
+    border-color: var(--color-onix);
+  }
+  .chip[aria-pressed="true"],
+  .chip[aria-checked="true"],
+  .chip[data-ativo="true"] {
+    background: var(--color-onix);
+    border-color: var(--color-onix);
+    color: var(--color-marfim);
+  }
+  .linha-mascara {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+  }
+}
+
+@layer utilities {
+  .escuro {
+    background: var(--color-onix);
+    color: var(--color-marfim);
+  }
+  .texto-suave {
+    color: var(--color-tinta-suave);
+  }
+  .escuro .texto-suave {
+    color: var(--color-nevoa);
+  }
+  .fio-dourado {
+    background: linear-gradient(90deg, transparent, var(--color-champagne), transparent);
+    height: 1px;
+  }
+}
+
+/* ---------- entrada em CSS (aparece já na primeira pintura) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .entra {
+    animation: entra 1.2s var(--ease-joia) both;
+    animation-delay: var(--atraso, 0s);
+  }
+  .entra-linha {
+    animation: entra-linha 1.4s var(--ease-joia) both;
+    animation-delay: var(--atraso, 0s);
+  }
+  .entra-fade {
+    animation: entra-fade 2s var(--ease-joia) both;
+    animation-delay: var(--atraso, 0s);
+  }
+  [data-viewer][data-estado="carregando"] canvas {
+    opacity: 0;
+  }
+  [data-viewer] canvas {
+    transition: opacity 1.4s var(--ease-joia);
+  }
+  .surge {
+    animation: entra 0.55s var(--ease-joia) both;
+  }
+}
+@keyframes entra {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+@keyframes entra-linha {
+  from {
+    translate: 0 110%;
+  }
+}
+@keyframes entra-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes brilho {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@keyframes chat {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    scale: 0.97;
+  }
+}
+@keyframes gaveta {
+  from {
+    translate: 100% 0;
+  }
+}
+@keyframes zoom-entra {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
